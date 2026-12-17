@@ -20,7 +20,8 @@ namespace lzokay {
 
 #if HOST_BIG_ENDIAN
 static uint16_t get_le16(const uint8_t* p) {
-  uint16_t val = *reinterpret_cast<const uint16_t*>(p);
+  uint16_t val;
+  std::memcpy(&val, p, sizeof(val));
 #if __GNUC__
   return __builtin_bswap16(val);
 #elif _WIN32
@@ -31,7 +32,9 @@ static uint16_t get_le16(const uint8_t* p) {
 }
 #else
 static uint16_t get_le16(const uint8_t* p) {
-  return *reinterpret_cast<const uint16_t*>(p);
+  uint16_t val;
+  std::memcpy(&val, p, sizeof(val));
+  return val;
 }
 #endif
 
