@@ -55,4 +55,14 @@ install(
     DESTINATION ${config_install_dir}
 )
 
+# Match the explicit archive directory and CMake's shared library destination.
+set(pc_install_dir "lib/pkgconfig")
+if(BUILD_SHARED_LIBS AND NOT WIN32 AND CMAKE_INSTALL_LIBDIR)
+    set(pc_install_dir "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+endif()
+get_filename_component(pc_dir "${pc_install_dir}" ABSOLUTE BASE_DIR "${CMAKE_INSTALL_PREFIX}")
+file(RELATIVE_PATH pc_prefix "${pc_dir}" "${CMAKE_INSTALL_PREFIX}")
+configure_file(lzokay.pc.in lzokay.pc @ONLY)
+install(FILES "${PROJECT_BINARY_DIR}/lzokay.pc" DESTINATION "${pc_install_dir}")
+
 add_subdirectory("lzokay-c")
