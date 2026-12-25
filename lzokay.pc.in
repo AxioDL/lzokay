@@ -1,0 +1,9 @@
+prefix=${pcfiledir}/@pc_prefix@
+libdir=${pcfiledir}/..
+includedir=${prefix}/include/lzokay
+
+Name: lzokay
+Description: C++14 implementation of the LZO compression format
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -llzokay
+Cflags: -I${includedir}
